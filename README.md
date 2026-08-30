@@ -25,26 +25,27 @@ Support labels used below:
 
 ## Quick start
 
-Install Rust's target and binary tools:
+Install the pinned official Rust toolchain, target, and LLVM binary tools:
 
 ```sh
-rustup target add riscv32imac-unknown-none-elf
-rustup component add llvm-tools-preview
-cargo install cargo-binutils
+rustup toolchain install 1.96.0 \
+  --profile minimal \
+  --component clippy,rustfmt,llvm-tools-preview \
+  --target riscv32imac-unknown-none-elf
 ```
 
 Build every example:
 
 ```sh
-cargo build --release --examples --features all-hardware
+cargo build --locked --release --examples --features all-hardware
 ```
 
 Build one example:
 
 ```sh
-cargo build --release --example 00_rgb_led --features firmware
-cargo build --release --example 13_lcd_graphics --features display
-cargo build --release --example 14_sdcard_read_write --features sdcard
+cargo build --locked --release --example 00_rgb_led --features firmware
+cargo build --locked --release --example 13_lcd_graphics --features display
+cargo build --locked --release --example 14_sdcard_read_write --features sdcard
 ```
 
 Run the host-side coverage and conversion tests:
@@ -102,7 +103,7 @@ Enter DFU mode by holding **BOOT0**, pressing and releasing **RESET**, then
 releasing **BOOT0**. Convert and flash an example:
 
 ```sh
-rust-objcopy -O binary \
+./scripts/elf-to-bin.sh \
   target/riscv32imac-unknown-none-elf/release/examples/00_rgb_led \
   00_rgb_led.bin
 dfu-util -a 0 -s 0x08000000:leave -D 00_rgb_led.bin
@@ -140,8 +141,10 @@ also documented in [flashing and debugging](docs/FLASHING.md).
 | `src/board.rs` | Board constants and fixed pin ownership |
 | `src/manifest.rs` | Machine-tested capability coverage list |
 | `src/util.rs` | Host-tested ADC/DAC/CRC helpers |
+| `compat/riscv-target/` | Tested dependency-free parser for legacy RISC-V build scripts |
 | `docs/` | Pin conflicts, support matrix, testing, flashing |
 | `scripts/check.sh` | Formatting, host tests, and all-example build |
+| `scripts/elf-to-bin.sh` | Uses rustup's LLVM tools without `cargo-binutils` |
 | `scripts/flash-dfu.sh` | Explicit one-example DFU build/flash helper |
 | `memory.x`, `link.x` | CBT6 memory map and current-lld-compatible runtime layout |
 
@@ -157,6 +160,30 @@ use the PAC directly and keep the unsafe register boundary small.
 `rust-lld`. The reviewed local `link.x` preserves its symbols/layout and fixes
 only those input-section patterns. It also discards unwind metadata, which is
 unused with `panic-halt`.
+
+The legacy runtime normally brings in a Unicode regular-expression stack just
+to parse `riscv32imac-unknown-none-elf` in its build scripts. The local
+`riscv-target` compatibility crate implements that small API without external
+dependencies and has dedicated host tests. This removes `regex`,
+`regex-automata`, `regex-syntax`, `aho-corasick`, `memchr`, and `lazy_static`
+from the resolved graph.
+
+## Supply-chain posture
+
+- `Cargo.lock` is committed and all documented/CI builds use `--locked`.
+- Direct Rust dependencies are exact-version pinned. The retained hardware
+  crates and their purpose are listed in
+  [`docs/DEPENDENCY_POLICY.md`](docs/DEPENDENCY_POLICY.md).
+- CI has read-only repository permission, persists no checkout credential, uses
+  the explicit `ubuntu-24.04` release label, and pins the only action to an
+  immutable reviewed SHA.
+- CI installs Rust directly with the runner's official `rustup`; no third-party
+  toolchain action or cache action executes.
+- Binary conversion uses `llvm-objcopy` from `llvm-tools-preview`; the project
+  does not require `cargo-binutils`.
+- Dependabot monitors both Cargo and GitHub Actions references.
+
+See [`SECURITY.md`](SECURITY.md) for reporting and the review policy.
 
 The suite is build-verified and designed for bench testing, but physical
 results still depend on board revision, wiring, instruments, card, external

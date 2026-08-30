@@ -9,12 +9,16 @@
 5. Convert the selected ELF to a raw binary and write it at `0x08000000`.
 
 ```sh
-cargo build --release --example 03_uart_console --features firmware
-rust-objcopy -O binary \
+cargo build --locked --release --example 03_uart_console --features firmware
+./scripts/elf-to-bin.sh \
   target/riscv32imac-unknown-none-elf/release/examples/03_uart_console \
   03_uart_console.bin
 dfu-util -a 0 -s 0x08000000:leave -D 03_uart_console.bin
 ```
+
+The conversion helper uses `llvm-objcopy` supplied by rustup's
+`llvm-tools-preview` component. No separately installed Cargo wrapper is
+required.
 
 If `dfu-util` reports a bad page layout, update it. Current versions recognize
 the GD32VF103 ROM's historically incorrect descriptor and substitute 128 pages
@@ -49,4 +53,3 @@ analyzer evidence after it.
 BOOT0 selects the immutable ROM bootloader before user firmware executes, so a
 watchdog loop or bad clock image can normally be recovered by entering DFU mode
 during reset and flashing a known-good image such as `00_rgb_led`.
-

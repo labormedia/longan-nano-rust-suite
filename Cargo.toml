@@ -7,6 +7,10 @@ description = "Hardware test suite and examples for the Sipeed Longan Nano (GD32
 license = "MIT"
 publish = false
 
+[workspace]
+members = ["compat/riscv-target"]
+resolver = "2"
+
 [features]
 default = []
 firmware = [
@@ -22,14 +26,20 @@ sdcard = ["firmware", "dep:embedded-sdmmc", "longan-nano/sdcard"]
 all-hardware = ["display", "sdcard"]
 
 [dependencies]
-embedded-graphics = { version = "0.7.1", optional = true }
-embedded-hal = { version = "0.2.7", features = ["unproven"], optional = true }
-embedded-sdmmc = { version = "0.3.0", optional = true }
-longan-nano = { version = "0.3.0", optional = true }
-nb = { version = "1.1.0", optional = true }
-panic-halt = { version = "0.2.0", optional = true }
-riscv = { version = "0.6.0", optional = true }
-riscv-rt = { version = "0.8.0", optional = true }
+embedded-graphics = { version = "=0.7.1", optional = true }
+embedded-hal = { version = "=0.2.7", features = ["unproven"], optional = true }
+embedded-sdmmc = { version = "=0.3.0", optional = true }
+longan-nano = { version = "=0.3.0", optional = true }
+nb = { version = "=1.1.0", optional = true }
+panic-halt = { version = "=0.2.0", optional = true }
+riscv = { version = "=0.6.0", optional = true }
+riscv-rt = { version = "=0.8.1", optional = true }
+
+[patch.crates-io]
+# The legacy RISC-V crates use this only in build scripts to parse TARGET.
+# The local compatibility crate avoids pulling a general Unicode regex stack
+# into the trusted build surface for one fixed-format target triple.
+riscv-target = { path = "compat/riscv-target" }
 
 [profile.release]
 codegen-units = 1
