@@ -1,0 +1,158 @@
+[package]
+name = "longan-nano-rust-suite"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96"
+description = "Hardware test suite and examples for the Sipeed Longan Nano (GD32VF103CBT6)"
+license = "MIT"
+publish = false
+
+[features]
+default = []
+firmware = [
+    "dep:embedded-hal",
+    "dep:longan-nano",
+    "dep:nb",
+    "dep:panic-halt",
+    "dep:riscv",
+    "dep:riscv-rt",
+]
+display = ["firmware", "dep:embedded-graphics", "longan-nano/lcd"]
+sdcard = ["firmware", "dep:embedded-sdmmc", "longan-nano/sdcard"]
+all-hardware = ["display", "sdcard"]
+
+[dependencies]
+embedded-graphics = { version = "0.7.1", optional = true }
+embedded-hal = { version = "0.2.7", features = ["unproven"], optional = true }
+embedded-sdmmc = { version = "0.3.0", optional = true }
+longan-nano = { version = "0.3.0", optional = true }
+nb = { version = "1.1.0", optional = true }
+panic-halt = { version = "0.2.0", optional = true }
+riscv = { version = "0.6.0", optional = true }
+riscv-rt = { version = "0.8.0", optional = true }
+
+[profile.release]
+codegen-units = 1
+debug = 2
+lto = true
+opt-level = "s"
+
+[[example]]
+name = "00_rgb_led"
+required-features = ["firmware"]
+
+[[example]]
+name = "01_gpio_loopback"
+required-features = ["firmware"]
+
+[[example]]
+name = "02_delay_cycle_counter"
+required-features = ["firmware"]
+
+[[example]]
+name = "03_uart_console"
+required-features = ["firmware"]
+
+[[example]]
+name = "04_uart_echo"
+required-features = ["firmware"]
+
+[[example]]
+name = "05_exti_interrupt"
+required-features = ["firmware"]
+
+[[example]]
+name = "06_timer_poll"
+required-features = ["firmware"]
+
+[[example]]
+name = "07_timer_interrupt"
+required-features = ["firmware"]
+
+[[example]]
+name = "08_pwm_fade"
+required-features = ["firmware"]
+
+[[example]]
+name = "09_adc_single"
+required-features = ["firmware"]
+
+[[example]]
+name = "10_adc_internal"
+required-features = ["firmware"]
+
+[[example]]
+name = "11_i2c_scan"
+required-features = ["firmware"]
+
+[[example]]
+name = "12_spi_loopback"
+required-features = ["firmware"]
+
+[[example]]
+name = "13_lcd_graphics"
+required-features = ["display"]
+
+[[example]]
+name = "14_sdcard_read_write"
+required-features = ["sdcard"]
+
+[[example]]
+name = "15_rtc_counter"
+required-features = ["firmware"]
+
+[[example]]
+name = "16_watchdog_reset"
+required-features = ["firmware"]
+
+[[example]]
+name = "17_device_signature"
+required-features = ["firmware"]
+
+[[example]]
+name = "18_crc_hardware"
+required-features = ["firmware"]
+
+[[example]]
+name = "19_dac_wave"
+required-features = ["firmware"]
+
+[[example]]
+name = "20_dma_adc"
+required-features = ["firmware"]
+
+[[example]]
+name = "21_can_loopback"
+required-features = ["firmware"]
+
+[[example]]
+name = "22_usb_register_probe"
+required-features = ["firmware"]
+
+[[example]]
+name = "23_low_power_wfi"
+required-features = ["firmware"]
+
+[[example]]
+name = "24_flash_option_bytes"
+required-features = ["firmware"]
+
+[[example]]
+name = "25_jtag_pin_release"
+required-features = ["firmware"]
+
+[[example]]
+name = "26_exmc_compile_probe"
+required-features = ["firmware"]
+
+[[example]]
+name = "27_window_watchdog_reset"
+required-features = ["firmware"]
+
+[[example]]
+name = "28_i2s_clock"
+required-features = ["firmware"]
+
+[[example]]
+name = "29_core_timer"
+required-features = ["firmware"]
