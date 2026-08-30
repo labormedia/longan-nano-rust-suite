@@ -29,6 +29,16 @@ the suite runs one representative instance or an on-board use of another.
 | Debug | 4-wire JTAG, DBG freeze controls | JTAG pin release; FWDGT freeze under debugger | HAL |
 | EXMC | External memory controller | API compile probe only | Not routed by Longan Nano LQFP48 |
 
+## Tested external module
+
+| Module | Interface | Coverage | Example |
+|---|---|---|---|
+| MH-ET LIVE first-generation 1.54-inch monochrome e-paper, 200×200, SSD1608/IL3820-compatible | SPI1 plus CS/DC/RST/BUSY | Reset, controller setup, full RAM write, LUT load, full refresh, busy timeout, sleep | `30_epaper_mh_et_live` |
+
+Tri-color MH-ET LIVE panels and the 152×152 yellow variant use different RAM
+planes and/or controller sequences. They are intentionally rejected by the
+compatibility checklist rather than treated as interchangeable.
+
 ## Board-mounted peripherals
 
 | Board hardware | Pins | Example |
@@ -56,4 +66,3 @@ the suite runs one representative instance or an on-board use of another.
   injected conversions, CAN error states, USB host mode, and other modes are
   configurations of covered peripheral families, not separate board
   peripherals. Add product-specific fixtures before treating them as qualified.
-

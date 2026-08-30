@@ -88,10 +88,12 @@ Run the host-side coverage and conversion tests:
 | `27_window_watchdog_reset` | Window watchdog (WWDGT) | PAC | Five legal refreshes, then intentional reset |
 | `28_i2s_clock` | SPI2/I2S2 master transmit | PAC | PA15 WS, PB3 CK, PB5 zero data; logic-analyzer test |
 | `29_core_timer` | Nuclei core-local `mtime` | PAC | Coherent 64-bit counter advances during 100 ms |
+| `30_epaper_mh_et_live` | External MH-ET LIVE 1.54-inch monochrome e-paper | HAL | SPI1 test card on the 200×200 SSD1608-compatible module |
 
 See [the support matrix](docs/SUPPORT_MATRIX.md) for peripheral-instance
 coverage and [the hardware test plan](docs/HARDWARE_TEST_PLAN.md) for wiring
-and pass/fail criteria.
+and pass/fail criteria. The e-paper wiring and compatibility checklist are in
+[`docs/EPAPER_MH_ET_LIVE.md`](docs/EPAPER_MH_ET_LIVE.md).
 
 ## Flashing over the USB-C DFU bootloader
 
@@ -137,7 +139,7 @@ also documented in [flashing and debugging](docs/FLASHING.md).
 
 | Path | Purpose |
 |---|---|
-| `examples/` | Thirty independent, flashable firmware tests |
+| `examples/` | Thirty-one independent, flashable firmware tests |
 | `src/board.rs` | Board constants and fixed pin ownership |
 | `src/manifest.rs` | Machine-tested capability coverage list |
 | `src/util.rs` | Host-tested ADC/DAC/CRC helpers |
@@ -199,5 +201,6 @@ device, and power quality. Record physical results using
 - [Longan Nano Rust BSP](https://github.com/riscv-rust/longan-nano)
 - [GD32VF103xx HAL](https://github.com/riscv-rust/gd32vf103xx-hal)
 - [GD32VF103 PAC](https://github.com/riscv-rust/gd32vf103-pac)
+- [MH-ET LIVE e-paper reference repository](https://github.com/MHEtLive/MH-ET-LIVE-E-Papers)
 
 Licensed under MIT.

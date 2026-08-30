@@ -29,6 +29,7 @@ All signals use 3.3 V CMOS levels. The MCU is not 5 V tolerant.
 | `19_dac_wave` | High-impedance scope/meter on PA4, common GND |
 | `25_jtag_pin_release` | PB3 directly to PB4; do not expect live JTAG |
 | `28_i2s_clock` | Logic analyzer: PA15 WS, PB3 CK, PB5 SD, common GND |
+| `30_epaper_mh_et_live` | PB15 DIN, PB13 CLK, PA4 CS, PA3 DC, PB10 RST, PB11 BUSY, 3.3 V and GND |
 
 ## Sharing rules
 
@@ -43,4 +44,6 @@ but it cannot know about a board trace, external jumper, or another image.
 - A real CAN bus needs a transceiver. Do not wire MCU CAN TX/RX directly to
   CANH/CANL.
 - ADC/DAC pins must not be driven by a second push-pull source.
-
+- `30_epaper_mh_et_live` shares SPI1 with the microSD socket. Its firmware
+  holds PB12/SD-CS high, but removing the card during initial testing further
+  reduces wiring ambiguity.

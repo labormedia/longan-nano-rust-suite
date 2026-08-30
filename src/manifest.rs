@@ -153,4 +153,9 @@ pub const CAPABILITIES: &[Capability] = &[
         support: Pac,
         example: "29_core_timer",
     },
+    Capability {
+        peripheral: "MH-ET LIVE 1.54-inch monochrome e-paper",
+        support: Hal,
+        example: "30_epaper_mh_et_live",
+    },
 ];

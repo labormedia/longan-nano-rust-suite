@@ -166,3 +166,7 @@ required-features = ["firmware"]
 [[example]]
 name = "29_core_timer"
 required-features = ["firmware"]
+
+[[example]]
+name = "30_epaper_mh_et_live"
+required-features = ["firmware"]

@@ -20,7 +20,7 @@ depend on clocks, flash, and basic GPIO already working.
 | Console and digital I/O | 01, 03, 04 | GPIO loopback, readable heartbeat, byte echo |
 | Interrupts/timers | 05-08, 23 | Counts/toggles at expected rates; WFI wakes repeatedly |
 | Analog | 09, 10, 19, 20 | ADC tracks source, internal readings plausible, DAC ramp visible, DMA captures |
-| Serial buses | 11, 12, 21, 28 | I2C address found, SPI PASS, CAN PASS, I2S clocks/data visible |
+| Serial buses | 11, 12, 21, 28, 30 | I2C address found, SPI/CAN PASS, I2S visible, e-paper test card appears |
 | Board peripherals | 13, 14, 15 | LCD image, SD readback PASS, RTC counts seconds |
 | Safety/reset | 16, 24, 25, 27 | Both watchdogs reboot, FMC only reads, JTAG-released loopback passes |
 | Capability probes | 22, 26 | USB ID plausible; EXMC reports unavailable without touching bus |
@@ -45,4 +45,3 @@ Use `RESULTS_TEMPLATE.md` for a reproducible report.
   is entered.
 - JTAG-releasing examples disconnect the debugger until reset.
 - DFU flashing overwrites application flash from `0x08000000`.
-

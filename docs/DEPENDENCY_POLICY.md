@@ -111,6 +111,10 @@ The retained checkout revision
 `v6.0.2` tag during this review. The tag appears only as a human-readable
 comment; GitHub executes the full SHA.
 
+The MH-ET LIVE e-paper example is implemented directly on the already-retained
+`embedded-hal 0.2` SPI/GPIO traits. It adds no crate or host-tool dependency.
+
+
 ## Update procedure
 
 For a dependency or action update:
